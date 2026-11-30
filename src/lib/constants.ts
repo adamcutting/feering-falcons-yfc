@@ -189,14 +189,14 @@ export const CLUB = {
 export const TOURNAMENT = {
   name: "Feering Falcons 5-A-Side Tournament",
 
-  // Where we are in the cycle. The 2027 date was set at the Oct 2026 committee
-  // meeting, but the fee and entry deadline aren't confirmed, so /tournament
-  // gives the date and says entries aren't open yet.
-  //   "announced" -> date known, entries open (restore the entry form)
-  //   "dated"     -> date known, entries not open yet  <-- current
+  // Where we are in the cycle. The 2027 date (Oct 2026 meeting, confirmed
+  // again Nov 2026) and the £50 fee (agreed at the 23 Nov 2026 meeting) are
+  // set, so entries are open on /tournament.
+  //   "announced" -> date known, entries open (entry form up)  <-- current
+  //   "dated"     -> date known, entries not open yet
   //   "imminent"  -> entries closed, day info live (registration times, rules)
   //   "between"   -> event passed, next date not yet set
-  status: "dated" as "announced" | "dated" | "imminent" | "between",
+  status: "announced" as "announced" | "dated" | "imminent" | "between",
   nextYear: 2027,
   lastHeld: {
     date: "Saturday 13th June 2026",
@@ -209,14 +209,15 @@ export const TOURNAMENT = {
   dateISO: "2027-06-12",
   venue: "Elm Farm Football Ground, Elm Lane, Nr Feering, Essex",
   // Pre-filled text for the "Share on WhatsApp" button; the page link is
-  // appended. Rewrite the last sentence when entries open.
+  // appended.
   shareMessage:
-    "Feering Falcons 5-a-side tournament: Saturday 12th June 2027 at Elm Farm, Marks Tey. Under 7s to Under 15s, over 100 teams. Entries open soon, details here:",
-  // Fee and deadline below are the 2026 figures. Confirm both for 2027 before
-  // the entry form goes back up.
+    "Feering Falcons 5-a-side tournament: Saturday 12th June 2027 at Elm Farm, Marks Tey. Under 7s to Under 15s, over 100 teams, £50 per team. Entries are open until 30th May, enter here:",
+  // Fee agreed at the 23 Nov 2026 committee meeting. Deadline set by the
+  // registrations organiser in Nov 2026: about two weeks before the day, as
+  // in 2026.
   entryFee: 50,
-  deadline: "31st May 2026",
-  deadlineISO: "2026-05-31",
+  deadline: "Sunday 30th May 2027",
+  deadlineISO: "2027-05-30",
   ageGroups: [
     "Under 7",
     "Under 8",

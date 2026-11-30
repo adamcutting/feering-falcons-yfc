@@ -18,14 +18,15 @@ export function UpdateCards() {
               TOURNAMENT
             </h2>
             <p className="mt-4 max-w-lg text-lg text-white/60">
-              Over 100 teams at Elm Farm every June, U7 through U15. The date
-              for {TOURNAMENT.nextYear} is set. Entries aren&apos;t open yet.
+              Over 100 teams at Elm Farm every June, U7 through U15. Entries
+              for {TOURNAMENT.nextYear} are open: &pound;{TOURNAMENT.entryFee}{" "}
+              per team, closing {TOURNAMENT.deadline}.
             </p>
             <Link
-              href="/tournament"
+              href="/tournament#enter"
               className="mt-8 inline-block bg-falcon-red px-8 py-3 font-heading text-lg tracking-wider text-white transition-colors hover:bg-falcon-red-dark"
             >
-              ABOUT THE TOURNAMENT &rarr;
+              ENTER A TEAM &rarr;
             </Link>
           </ScrollReveal>
         </div>

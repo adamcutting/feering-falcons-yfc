@@ -117,7 +117,7 @@ def og_card() -> None:
 TOURNAMENT_CARD = {
     "kicker": "FEERING FALCONS PRESENT",
     "date": "SAT 12 JUNE 2027",
-    "facts": "ELM FARM, MARKS TEY  ·  U7 TO U15  ·  100+ TEAMS",
+    "facts": "ELM FARM, MARKS TEY  ·  U7 TO U15  ·  ENTRIES OPEN",
 }
 
 

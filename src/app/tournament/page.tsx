@@ -3,15 +3,15 @@ import { Container } from "@/components/ui/Container";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Countdown } from "@/components/tournament/Countdown";
 import { WhatsAppShare } from "@/components/tournament/WhatsAppShare";
+import { EntryForm } from "@/components/tournament/EntryForm";
 import { TOURNAMENT, CLUB } from "@/lib/constants";
 
 const shareTitle = `5-A-Side Tournament · Sat 12 June ${TOURNAMENT.nextYear}`;
-const shareDescription =
-  "Feering Falcons 5-a-side at Elm Farm, Marks Tey. Under 7s to Under 15s, over 100 teams and a BBQ all day. Entries open soon.";
+const shareDescription = `Feering Falcons 5-a-side at Elm Farm, Marks Tey. Under 7s to Under 15s, over 100 teams and a BBQ all day. Entries open: £${TOURNAMENT.entryFee} per team.`;
 
 export const metadata: Metadata = {
   title: "5-A-Side Tournament",
-  description: `The Feering Falcons 5-A-Side Tournament returns to Elm Farm on ${TOURNAMENT.date}. Under 7s to Under 15s. Entries open soon.`,
+  description: `The Feering Falcons 5-A-Side Tournament returns to Elm Farm on ${TOURNAMENT.date}. Under 7s to Under 15s, £${TOURNAMENT.entryFee} per team. Entries close ${TOURNAMENT.deadline}.`,
   // A page-level openGraph replaces the layout's wholesale, so the shared
   // fields are repeated. Without this, a link pasted into WhatsApp previews
   // as the generic club card ("Register your interest in playing").
@@ -46,7 +46,7 @@ const FACTS = [
   { label: "WHERE", value: "Elm Farm, Marks Tey" },
   { label: "AGES", value: "U7 to U15" },
   { label: "TEAMS", value: "Over 100" },
-  { label: "ENTRIES", value: "Opening soon" },
+  { label: "ENTRY", value: `£${TOURNAMENT.entryFee} per team` },
 ];
 
 // How the day runs, from the 2026 information letter and rules sheet.
@@ -74,12 +74,12 @@ const THE_DAY = [
 ];
 
 /**
- * The page coaches land on from a WhatsApp link: date set, entries not open.
+ * The page coaches land on from a WhatsApp link: date set, entries open.
  *
  * The first screen on a phone answers what a coach needs to decide: when,
- * where, which ages, and how to pass it on. The day-of detail (registration
- * times, the full rules, the entry form) still lives in constants.ts and the
- * EntryForm component, ready to come back when entries open.
+ * where, which ages, what it costs, and how to enter or pass it on. The
+ * day-of detail (registration times, the full rules) still lives in
+ * constants.ts, ready to come back nearer the day.
  */
 export default function TournamentPage() {
   return (
@@ -133,14 +133,17 @@ export default function TournamentPage() {
           </dl>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <WhatsAppShare />
             <a
-              href={`mailto:${TOURNAMENT.contact.email}`}
-              className="border-2 border-white/60 px-7 py-3 font-heading text-lg tracking-wider text-white transition-colors hover:border-white hover:bg-white/10"
+              href="#enter"
+              className="bg-falcon-charcoal px-8 py-3 font-heading text-lg tracking-wider text-white transition-colors hover:bg-falcon-charcoal-light"
             >
-              QUESTIONS? EMAIL US
+              ENTER A TEAM &darr;
             </a>
+            <WhatsAppShare />
           </div>
+          <p className="mt-4 font-heading text-base tracking-wider text-white/90 sm:text-lg">
+            ENTRIES CLOSE {TOURNAMENT.deadline.toUpperCase()}
+          </p>
         </Container>
       </section>
 
@@ -186,62 +189,109 @@ export default function TournamentPage() {
 
           {/* The flypast follows Trooping the Colour, held on a Saturday in
               mid-June. Expected 12 June 2027 but not officially announced as
-              of Nov 2026, so the copy says "usually" about the route. Check
-              this each year: if the dates stop lining up, take it out. */}
+              of Nov 2026, so the copy says "expected" about the date and
+              "usually" about the route. Firm it up once the Household Division
+              announces the date (usually spring); if the dates stop lining
+              up, take it out. */}
           <ScrollReveal className="mt-4">
             <div className="bg-falcon-red p-6 text-white sm:p-8 [clip-path:polygon(0_0,100%_0,calc(100%-2rem)_100%,0_100%)]">
               <p className="font-heading text-sm tracking-[0.2em] text-white/80">
-                KEEP AN EYE ON THE SKY AROUND LUNCHTIME
+                WE&apos;RE HOPING FOR A LUNCHTIME VISITOR
               </p>
               <p className="mt-1 font-heading text-[clamp(2rem,6vw,3.5rem)] leading-[0.9]">
                 THE KING&apos;S BIRTHDAY FLYPAST
               </p>
               <p className="mt-3 max-w-2xl pr-6 text-lg leading-relaxed text-white/90">
-                The RAF flypast for the King&apos;s Birthday falls on tournament
-                day again in {TOURNAMENT.nextYear}, and its route into London
-                usually brings it straight over the ground.
+                The RAF flypast for the King&apos;s Birthday is expected to fall
+                on tournament day again in {TOURNAMENT.nextYear}, and its route
+                into London usually brings it straight over the ground.
               </p>
             </div>
           </ScrollReveal>
 
           <p className="mt-6 text-sm text-falcon-charcoal/70">
-            Based on how the {TOURNAMENT.lastHeld.year} tournament ran. Times,
-            the format and the full rules are confirmed when entries open.
+            Based on how the {TOURNAMENT.lastHeld.year} tournament ran.
+            Registration times and the full rules go up here nearer the day.
           </p>
         </Container>
       </section>
 
-      {/* ── Pass it on ── */}
-      <section className="section-angle-both bg-falcon-charcoal py-20 sm:py-28">
+      {/* ── Enter ── */}
+      <section
+        id="enter"
+        className="section-angle-both scroll-mt-20 bg-falcon-charcoal py-20 sm:py-28"
+      >
         <Container>
-          <ScrollReveal>
-            <div className="max-w-3xl">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+            <ScrollReveal>
               <p className="font-heading text-sm tracking-[0.2em] text-white/70">
-                ENTRIES OPEN SOON
+                ENTRIES ARE OPEN
               </p>
               <h2 className="mt-2 font-heading text-[clamp(2.25rem,7vw,4rem)] leading-[0.9] text-white">
-                GET IT IN YOUR CLUB&apos;S DIARY
+                ENTER YOUR TEAMS
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-white/80">
-                Entries for {TOURNAMENT.nextYear} aren&apos;t open yet. When
-                they are, the entry form, the fee and registration times will
-                go up on this page. Until then, the most useful thing you can
-                do is send it to the other managers at your club, so every
-                team has the date in the diary.
+                &pound;{TOURNAMENT.entryFee} per team. Fill in the form once
+                for your whole club, with the number of teams in each age
+                group, then pay by bank transfer or cheque. Entries close{" "}
+                {TOURNAMENT.deadline}, and places go first come, first served.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <WhatsAppShare />
-                <a
-                  href={CLUB.social.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-2 border-white/40 px-7 py-3 font-heading text-lg tracking-wider text-white transition-colors hover:border-white"
-                >
-                  FOLLOW ON FACEBOOK &rarr;
-                </a>
+              <ul className="mt-6 space-y-2 text-white/80">
+                <li>
+                  Under 7 and Under 8: squads of up to{" "}
+                  {TOURNAMENT.squadSizes.small.max} players
+                </li>
+                <li>
+                  Under 9 to Under 15: squads of up to{" "}
+                  {TOURNAMENT.squadSizes.large.max} players
+                </li>
+                <li>Age groups are for the 2026/27 season</li>
+              </ul>
+
+              <div className="mt-10 border-l-4 border-falcon-red pl-6">
+                <p className="font-heading text-lg tracking-wider text-white">
+                  PAYING
+                </p>
+                <dl className="mt-3 space-y-1 text-white/70">
+                  <div>
+                    <dt className="inline">Account name: </dt>
+                    <dd className="inline text-white">
+                      {TOURNAMENT.payment.bankName}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="inline">Sort code: </dt>
+                    <dd className="inline text-white">
+                      {TOURNAMENT.payment.sortCode}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="inline">Account: </dt>
+                    <dd className="inline text-white">
+                      {TOURNAMENT.payment.accountNumber}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="inline">Reference: </dt>
+                    <dd className="inline text-white">
+                      {TOURNAMENT.payment.reference}
+                    </dd>
+                  </div>
+                </dl>
+                <p className="mt-3 text-white/70">
+                  Or a cheque payable to &ldquo;
+                  <span className="text-white">
+                    {TOURNAMENT.payment.chequePayable}
+                  </span>
+                  &rdquo;.
+                </p>
               </div>
+            </ScrollReveal>
+
+            <div className="bg-falcon-cream p-6 sm:p-8">
+              <EntryForm />
             </div>
-          </ScrollReveal>
+          </div>
         </Container>
       </section>
 
