@@ -42,6 +42,13 @@ export const metadata: Metadata = {
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${CLUB.ground.mapQuery}`;
 
+// 38 -> "38th", 41 -> "41st", 112 -> "112th".
+function ordinal(n: number) {
+  const tens = n % 100;
+  if (tens >= 11 && tens <= 13) return `${n}th`;
+  return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
+}
+
 const FACTS = [
   { label: "WHERE", value: "Elm Farm, Marks Tey" },
   { label: "AGES", value: "U7 to U15" },
@@ -59,7 +66,7 @@ const THE_DAY = [
   {
     stat: "AM / PM",
     title: "TWO SESSIONS",
-    body: "Age groups are split between a morning and an afternoon session, so you are not there all day.",
+    body: "Age groups are split between a morning and an afternoon session, so you are not there all day. The split is set once entries are in.",
   },
   {
     stat: "5 MINS",
@@ -159,7 +166,7 @@ export default function TournamentPage() {
                 A FULL DAY OF FOOTBALL AT ELM FARM
               </h2>
               <p className="mt-6 text-xl leading-relaxed text-falcon-charcoal/80">
-                Every June, Elm Farm fills up with teams and families from
+                Now in its {ordinal(TOURNAMENT.edition)} year. Every June, Elm Farm fills up with teams and families from
                 right across the region for the biggest day in the Feering
                 Falcons calendar. Pitches marked out across the whole ground,
                 games going on all day, and a proper grassroots atmosphere
@@ -238,7 +245,7 @@ export default function TournamentPage() {
               </p>
               <ul className="mt-6 space-y-2 text-white/80">
                 <li>
-                  Under 7 and Under 8: squads of up to{" "}
+                  Under 7 and Under 8 (boys and girls): squads of up to{" "}
                   {TOURNAMENT.squadSizes.small.max} players
                 </li>
                 <li>

@@ -198,6 +198,9 @@ export const TOURNAMENT = {
   //   "between"   -> event passed, next date not yet set
   status: "announced" as "announced" | "dated" | "imminent" | "between",
   nextYear: 2027,
+  // The 2026 tournament was billed as "the 37th year" on its Grassroots
+  // Manager page, so 2027 is the 38th. Add one each year.
+  edition: 38,
   lastHeld: {
     date: "Saturday 13th June 2026",
     year: 2026,
@@ -221,6 +224,7 @@ export const TOURNAMENT = {
   ageGroups: [
     "Under 7",
     "Under 8",
+    "Under 8 Girls",
     "Under 9",
     "Under 10",
     "Under 11",
@@ -230,7 +234,7 @@ export const TOURNAMENT = {
     "Under 15",
   ],
   squadSizes: {
-    small: { groups: ["Under 7", "Under 8"], max: 8 },
+    small: { groups: ["Under 7", "Under 8", "Under 8 Girls"], max: 8 },
     large: {
       groups: [
         "Under 9",
@@ -244,7 +248,10 @@ export const TOURNAMENT = {
       max: 7,
     },
   },
-  // Registration is split across two sessions by age group (2026 information letter).
+  // Registration is split across two sessions by age group. This is the 2026
+  // split (information letter); the split and timings are decided each year
+  // from how many teams enter each age group, so don't publish it until the
+  // organisers confirm the year's version.
   registration: {
     am: {
       label: "Morning session",
