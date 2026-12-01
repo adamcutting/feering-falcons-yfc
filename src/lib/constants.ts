@@ -219,6 +219,14 @@ export const TOURNAMENT = {
   // registrations organiser in Nov 2026: about two weeks before the day, as
   // in 2026.
   entryFee: 50,
+  // Web app URL of the Apps Script in scripts/tournament-entries-sheet.gs.
+  // Each entry is also copied to that private Google Sheet; null = no copy.
+  // Public by nature (it's in the page), and all it can do is add a row.
+  // Sheet: "5-a-side entries 2027" in the registrations organiser's Google account.
+  entriesSheetUrl:
+    "https://script.google.com/macros/s/AKfycbzVlfVSkUmo_tWnA848ypsaG1OgDhNPkLzOnvG-4zuZcfyEeut3kbp95yiEu170zbUi/exec" as
+      | string
+      | null,
   deadline: "Sunday 30th May 2027",
   deadlineISO: "2027-05-30",
   ageGroups: [

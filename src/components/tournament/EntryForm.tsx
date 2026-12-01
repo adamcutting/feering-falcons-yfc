@@ -37,6 +37,32 @@ export function EntryForm() {
     data.append("total_teams", String(totalTeams));
     data.append("total_fee", `£${totalFee}`);
 
+    // Copy to the private entries Sheet, if one is set up. Fire-and-forget:
+    // the entry counts once Web3Forms has it, so a Sheet hiccup must never
+    // show the person an error or stop the email reaching the organiser.
+    // no-cors + a urlencoded body is the only way to post to Apps Script from
+    // a browser without a CORS preflight it can't answer.
+    if (TOURNAMENT.entriesSheetUrl && !data.get("botcheck")) {
+      const pairs: [string, string | number][] = [
+        ["Club", String(data.get("club_name") ?? "")],
+        ["FA affiliated", String(data.get("fa_affiliated") ?? "")],
+        ["Contact", String(data.get("contact_name") ?? "")],
+        ["Phone", String(data.get("contact_phone") ?? "")],
+        ["Email", String(data.get("contact_email") ?? "")],
+        ...TOURNAMENT.ageGroups.map(
+          (ag): [string, number] => [`Teams: ${ag}`, parseInt(teams[ag]) || 0],
+        ),
+        ["Total teams", totalTeams],
+        ["Total fee (£)", totalFee],
+      ];
+      fetch(TOURNAMENT.entriesSheetUrl, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        body: new URLSearchParams({ entry: JSON.stringify(pairs) }),
+      }).catch(() => {});
+    }
+
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
