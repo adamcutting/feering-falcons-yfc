@@ -232,7 +232,6 @@ export const TOURNAMENT = {
   ageGroups: [
     "Under 7",
     "Under 8",
-    "Under 8 Girls",
     "Under 9",
     "Under 10",
     "Under 11",
@@ -241,8 +240,12 @@ export const TOURNAMENT = {
     "Under 14",
     "Under 15",
   ],
+  // The form asks how many boys', mixed and girls' teams a club is entering
+  // in each age group (the organiser asked for this in Dec 2026). U8 is the
+  // only age group with a girls-only competition; all-girls U8 teams enter
+  // through the Girls box on the Under 8 row, not a separate row.
   squadSizes: {
-    small: { groups: ["Under 7", "Under 8", "Under 8 Girls"], max: 8 },
+    small: { groups: ["Under 7", "Under 8"], max: 8 },
     large: {
       groups: [
         "Under 9",

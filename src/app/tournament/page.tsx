@@ -166,11 +166,12 @@ export default function TournamentPage() {
                 A FULL DAY OF FOOTBALL AT ELM FARM
               </h2>
               <p className="mt-6 text-xl leading-relaxed text-falcon-charcoal/80">
-                Now in its {ordinal(TOURNAMENT.edition)} year. Every June, Elm Farm fills up with teams and families from
-                right across the region for the biggest day in the Feering
-                Falcons calendar. Pitches marked out across the whole ground,
-                games going on all day, and a proper grassroots atmosphere
-                from first whistle to last.
+                Now in its {ordinal(TOURNAMENT.edition)} year. Every June, Elm
+                Farm fills up with teams and families from right across the
+                region for the biggest day in the Feering Falcons calendar.
+                Pitches marked out across the whole ground, games going on all
+                day, and a proper grassroots atmosphere from first whistle to
+                last.
               </p>
             </div>
           </ScrollReveal>
@@ -238,19 +239,24 @@ export default function TournamentPage() {
                 ENTER YOUR TEAMS
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-white/80">
-                &pound;{TOURNAMENT.entryFee} per team. Fill in the form once
-                for your whole club, with the number of teams in each age
-                group, then pay by bank transfer or cheque. Entries close{" "}
+                &pound;{TOURNAMENT.entryFee} per team. Fill in the form once for
+                your whole club, with the number of teams in each age group,
+                then pay by bank transfer or cheque. Entries close{" "}
                 {TOURNAMENT.deadline}, and places go first come, first served.
               </p>
               <ul className="mt-6 space-y-2 text-white/80">
                 <li>
-                  Under 7 and Under 8 (boys and girls): squads of up to{" "}
+                  Under 7 and Under 8: squads of up to{" "}
                   {TOURNAMENT.squadSizes.small.max} players
                 </li>
                 <li>
                   Under 9 to Under 15: squads of up to{" "}
                   {TOURNAMENT.squadSizes.large.max} players
+                </li>
+                <li>
+                  All-girls Under 8 teams play in a girls-only competition. In
+                  every other age group, boys&apos;, girls&apos; and mixed teams
+                  all play together
                 </li>
                 <li>Age groups are for the 2026/27 season</li>
               </ul>
@@ -295,7 +301,7 @@ export default function TournamentPage() {
               </div>
             </ScrollReveal>
 
-            <div className="bg-falcon-cream p-6 sm:p-8">
+            <div className="-mx-1 bg-falcon-cream p-4 sm:mx-0 sm:p-8">
               <EntryForm />
             </div>
           </div>
